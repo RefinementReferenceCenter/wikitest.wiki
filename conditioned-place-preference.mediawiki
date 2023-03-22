@@ -1,0 +1,181 @@
+=='''Sinn und Zweck'''==
+Der hier beschriebene Conditioned Place Preference Test soll dazu dienen, eine experimentelle Prozedur (z.B. ein Verhaltenstest) auf ihren Effekt auf Mäuse zu untersuchen, d.h. ob sie als aversiv (und daher eventuell belastend), neutral oder attraktiv wahrgenommen wird. Dabei werden die Mäuse darauf trainiert, die Prozedur (unkonditionierter Stimulus) mit einem Bodenmaterial (z.B. Einstreu oder Steine, konditionierter Stimulus) zu assoziieren.
+
+Nach einem Baseline Test (Habituation), bei dem die Ausgangspräferenz für die Bodenmaterialien verglichen werden, folgen 8 Konditionierungssessions, entweder jeweils eine an einem Tag (10-Tage-Variante) oder 2 an einem Tag (6-Tage-Variante). Im Anschluss wird der Präferenztest vom Anfang wiederholt, um zu untersuchen, ob sich die Reaktion der Mäuse auf die Bodenmaterialien verändert hat.
+
+''' '''
+
+=='''Referenzen'''==
+[https://doi.org/10.1037/0735-7044.120.5.1115 Cunningham et al. 2006]
+
+[https://www.ncbi.nlm.nih.gov/books/NBK5229 Prus et al. 2009]
+
+[https://doi.org/10.1016/j.pbb.2014.07.012 Cunningham and Zerizef 2014]
+
+[https://doi.org/10.1007/s00213-003-1559-y Cunningham et al. 2003]
+
+''' '''
+
+=='''Material und Equipment'''==
+* Plastikröhre mit 4 cm Durchmesser, 2 Lichtschranken (und evtl. 1 RFID-Reader) verbunden mit einem Arduino und einer SD-Karte zum Speichern
+* Typ II-Käfige mit und ohne Loch, Gitterdeckel, Filtertops (jeweils als Test- und Konditionierungskammern)
+* 70%iges Ethanol und Papiertücher
+* etwas „zum Schieben“, um Röhre leichter mit getränktem Papiertuch reinigen zu können (z.B. dünnes Lineal)
+* Kamera und Laptop zur Aufnahme von Videos
+* Papier zum Anfertigen von Schildern mit RFID-Nummern der Mäuse für die Videos
+* ausreichend Bodenmaterial (konditionierter Stimulus, z.B. Einstreu oder Steine) und ein Gefäß (z.B. Typ IV-Käfig), um dieses aufzubewahren
+* weiteres Equipment, das für zu testende Prozeduren benötigt wird
+* Software zum Ansehen der Videos (z.B. VLC-Player)
+* R zur Auswertung der Daten
+* Stoppuhr
+
+
+
+=='''Verfahren'''==
+Voraussetzung: Mäuse sollten an das Durchqueren einer Röhre (z.B. als Verbindung zu einem anderen Käfig) gewöhnt sein. Wenn nicht, sollten eventuell weitere Habituierungssessions eingeplant werden.
+
+==='''10-Tage-Variante'''===
+===='''Tag 1 und Tag 10: Baseline/Habituation und abschließender Test'''====
+=====<br />''' Allgemeine Vorbereitungen'''=====
+* Waschen und Autoklavieren der benötigten Käfige, Gitterdeckel und Filtertops (Habituation: 2 Typ II Testkäfig mit Loch für Röhre, 2 Deckel, 2 Filtertops)
+* (ggfs. Waschen und) Autoklavieren des Materials für beide Seiten
+* Vorbereitung Versuchsraum (Oberflächen desinfiziert? 70%iges Ethanol und Papier zur Reinigung vorhanden?)
+* Randomisierung der Gruppen: Hälfte erhält Material A links und B rechts im Test, andere Hälfte andersherum, von diesen Gruppen startet jeweils Hälfte links, Hälfte rechts, Randomisierung Reihenfolge der Mäuse
+* Schilder mit Maus-RFID vorbereiten (für die Videoaufnahmen)
+* evtl. Activity-Datei auf SD-Karte Arduino leeren (nicht löschen, nur Inhalt der Datei leeren)
+
+====='''Durchführung'''=====
+# Start morgens (8:00 Uhr)
+# Vorbereitung Transportkäfig (enthält Einstreu, 2 Hände Einstreu aus Heimatkäfig, 2 Papiertücher und 1 rotes Häuschen)
+# 30 s Hand in Heimatkäfig legen
+# Mäuse werden mit Röhre aus Heimatkäfig in Transportkäfig gesetzt
+# Trinkflaschen falsch herum (Nippel nach oben) in Raufe legen
+# Filtertop auf Käfig und mit Tape für Transport verschließen
+# Transport der Mäuse in Versuchsraum
+# Tape entfernen, Wasserflaschen richtig herum drehen
+# 30 min Raumhabituation, währenddessen Vorbereitung Versuch:
+# Aufbau Laptop und Kamera, Starten [[Video-Aufnahmen mit Hilfe von iSpy|iSpy]]
+# Aufbau Testapparatur: 2 Typ II Käfige mit Loch, verbunden über Röhre mit 2 Lichtschranken (15 cm Abstand, evtl. auf Röhre kennzeichnen, sodass bei Verrutschen leichter wieder positioniert werden kann), ggfs. RFID-Reader dazwischen, angeschlossen an Arduino in Bo
+# Kontrolle Videoansicht (alles drauf? Wenn ja am besten Position der Käfige auf Tisch markieren)
+# kurz vor Ablauf der 30 min Vorbereitungen für 1. Maus starten
+
+====='''Durchführung Test pro Maus'''=====
+# Säuberung der Verbindungsröhre, der Testkäfige, der Gitterdeckel mit Papiertuch und 70%iges Ethanol
+# Befüllen der Testkäfige mit jeweiligem Material (ca. 1 cm, Boden bedeckt)
+# Zusammenstecken der Röhre und der Käfige
+# auf den Käfig, in dem nächste Maus NICHT startet, kann Gitterdeckel und Filtertop drauf, für den anderen bereitlegen
+# Video starten
+# Schild ins Video stellen
+# Arduino starten
+# Maus mit Röhre aus Käfig holen (Filtertop ab, Gitterdeckel aufschieben, anschließend zuschieben)
+# Maus in entsprechenden Käfig setzen, Gitterdeckel und Filtertop drauf, Schild entfernen
+# Stoppuhr für 10 min starten, währenddessen zurückziehen (Filtertop auf Heimatkäfig)
+# nach Ablauf der Zeit: Filtertop vom Heimatkäfig, Maus mit Röhre aus Testapparatur holen, in Heimatkäfig zurücksetzen (Gitterdeckel aufschieben, zuschieben), Filtertop auf Heimatkäfig
+# Arduino stoppen
+# evtl. Video stoppen (wenn man es nicht für mehrere Mäuse durchlaufen lässt)
+
+
+
+===='''Tag 2-9: Conditioning Sessions 1-8'''====
+====='''Allgemeine Vorbereitungen'''=====
+* Waschen und Autoklavieren der benötigten Käfige, Gitterdeckel und Filtertops (Conditioning Sessions: insgesamt min. 1 Typ II Testkäfig mit Loch für Röhre, 1 Deckel, 1 Filtertop, aber am besten pro Maus, für jede Maus beschriften, sodass immer km gleichen Käfig konditioniert)
+* (ggfs. Waschen und) Autoklavieren des Materials für beide Seiten
+* Vorbereitung Versuchsraum (Oberflächen desinfiziert? 70%iges Ethanol und Papier zur Reinigung vorhanden?)
+* alles, was für Prozedur benötigt, vorhanden und schon im Versuchsraum?
+* Randomisierung der Gruppen: 1 Viertel startet mit Material A und Prozedur 1 (Gruppe 1), 1 Viertel mit Material B und Prozedur 2 (ebenfalls Gruppe 1, andere Reihenfolge), 1 Viertel startet mit Material A und Prozedur 2 (Gruppe 2), 1 Viertel mit Material B und Prozedur 1 (ebenfalls Gruppe 2, andere Reihenfolge), diese Kombination wird für alle ungeraden Conditioning Sessions beibehalten, bei geraden Sessions wird die jeweils andere Kombination konditioniert (z.B. wenn Session 1 Material A und Prozedur 1, dann in Session 2 Material B und Prozedur 2)
+* Randomisieren der Reihenfolge der Mäuse pro Session
+
+====='''Durchführung'''=====
+# Start morgens (8:00 Uhr)
+# Vorbereitung Transportkäfig (enthält Einstreu, 2 Hände Einstreu aus Heimatkäfig, 2 Papiertücher und 1 rotes Häuschen)
+# 30 s Hand in Heimatkäfig legen
+# Mäuse werden mit Röhre aus Heimatkäfig in Transportkäfig gesetzt
+# Trinkflaschen falsch herum (Nippel nach oben) in Raufe legen
+# Filtertop auf Käfig und mit Tape für Transport verschließen
+# Transport der Mäuse in Versuchsraum
+# Tape entfernen, Wasserflaschen richtig herum drehen
+# 30 min Raumhabituation, währenddessen Vorbereitung Versuch:
+# falls Käfige nicht autoklaviert: mit 70%igem Ethanol desinfizieren
+# falls Käfige nicht pro Maus beschriftet, jetzt nachholen
+# kurz vor Ablauf der 30 min Vorbereitungen für 1. Maus starten
+
+====='''Durchführung Test pro Maus'''=====
+# Säuberung des Käfigs, des Gitterdeckels mit Papiertuch und 70%iges Ethanol
+# Befüllen der Testkäfige mit jeweiligem Material (ca. 1 cm, Boden bedeckt)
+# Säuberung der Apparatur für jeweilige Prozedur mit 70%igem Ethanol
+# Gitterdeckel und Filtertop drauf, für den anderen bereitlegen
+# Maus mit Röhre aus Käfig holen (Filtertop ab, Gitterdeckel aufschieben, anschließend zuschieben)
+# Maus in Käfig setzen, Gitterdeckel und Filtertop drauf
+# Stoppuhr für 5 min starten, währenddessen zurückziehen (Filtertop auf Heimatkäfig)
+# nach Ablauf der Zeit: Filtertop vom Heimatkäfig, Maus mit Röhre aus Testapparatur holen
+# Durchführung Prozedur
+# anschließend Maus mit Röhre in Heimatkäfig zurücksetzen (Gitterdeckel aufschieben, zuschieben), Filtertop auf Heimatkäfig
+
+
+
+===='''Analyse des Baseline/Habituation bzw. des und abschließenden Tests'''====
+====='''Datenaufbereitung'''=====
+# die Activity-Datei von der Speicherkarte des Arduinos auf einen Computer kopieren
+# die Datei in Einzeldateien für die einzelnen Mäuse teilen
+# Abgleich zwischen Arduino-Protokoll und Video: Ergänzung der Startzeit (wenn Filtertop auf Käfig gesetzt) und der Endzeit (10 min nach Schließen des Filtertops)
+# evtl. muss notiert werden, wenn die Maus zum Zeitpunkt des Schließen des Filtertops sich bereits im anderen Käfig befand als in dem, in den sie hineingesetzt wurde
+
+====='''Analyse'''=====
+# einlesen der Daten in R
+# wenn Maus linke Lichtschranke durchbrochen hat, wird sie als zum linken Käfig gehörend gezählt, bei der rechten Lichtschranke zum rechten
+# berechnen der Aufenthaltszeiten im jeweiligen Käfig zwischen den Seitenwechseln
+# berechnen des Anteils der Aufenthaltszeit pro Maus im jeweiligen Käfig (nach Käfigseite, Material oder/und Prozedur, die mit dem Material verbunden war)
+# die Aufenthaltsanteile aller Mäuse werden dann mit einer Zufallswahrscheinlichkeit von 50 % verglichen (Einstichproben T-Test, vorher Kontrolle auf Normalverteilung)
+# zum Vergleich vom Baseline und dem abschließenden Präferenztest kann ein Zweistichproben T-Test mit zwei abhängigen Stichproben verwendet werden (vorher Kontrolle auf Normalverteilung)
+
+==='''6-Tage-Variante'''===
+===='''Tag 1 und Tag 6: Baseline/Habituation und abschließender Test'''====
+siehe 10-Tage-Variante
+
+
+
+===='''Tag 2-4: Conditioning Sessions 1-8'''====
+Abweichung zur 10-Tage-Variante: Es finden 2 Conditioning Sessions pro Tag statt, die Conditioning Sessions dauern 3 statt 5 min.
+
+====='''Allgemeine Vorbereitungen'''=====
+* Waschen und Autoklavieren der benötigten Käfige, Gitterdeckel und Filtertops (Conditioning Sessions: insgesamt min. 1 Typ II Testkäfig mit Loch für Röhre, 1 Deckel, 1 Filtertop, aber am besten pro Maus, für jede Maus beschriften, sodass immer km gleichen Käfig konditioniert)
+* (ggfs. Waschen und) Autoklavieren des Materials für beide Seiten (Achtung, jetzt doppelt so viel pro Tag benötigt wie in 10-Tage-Version)
+* Vorbereitung Versuchsraum (Oberflächen desinfiziert? 70%iges Ethanol und Papier zur Reinigung vorhanden?)
+* alles, was für Prozedur benötigt, vorhanden und schon im Versuchsraum?
+* Randomisierung der Gruppen: 1 Viertel startet mit Material A und Prozedur 1 (Gruppe 1), 1 Viertel mit Material B und Prozedur 2 (ebenfalls Gruppe 1, andere Reihenfolge), 1 Viertel startet mit Material A und Prozedur 2 (Gruppe 2), 1 Viertel mit Material B und Prozedur 1 (ebenfalls Gruppe 2, andere Reihenfolge), diese Kombination wird für alle ungeraden Conditioning Sessions beibehalten, bei geraden Sessions wird die jeweils andere Kombination konditioniert (z.B. wenn Session 1 Material A und Prozedur 1, dann in Session 2 Material B und Prozedur 2)
+* Randomisieren der Reihenfolge der Mäuse pro Session
+* Reihenfolge der Prozeduren wird so gewählt, dass eine Maus, die an Tag 1 zunächst Prozedur 1, dann 2 hatte, an Tag 2 zunächst Prozedur 2, dann 1 hat. Dadurch wird einer Assoziation mit der Tageszeit vorgebeugt.
+
+====='''Durchführung'''=====
+# Start morgens (8:00 Uhr)
+# Vorbereitung Transportkäfig (enthält Einstreu, 2 Hände Einstreu aus Heimatkäfig, 2 Papiertücher und 1 rotes Häuschen)
+# 30 s Hand in Heimatkäfig legen
+# Mäuse werden mit Röhre aus Heimatkäfig in Transportkäfig gesetzt
+# Trinkflaschen falsch herum (Nippel nach oben) in Raufe legen
+# Filtertop auf Käfig und mit Tape für Transport verschließen
+# Transport der Mäuse in Versuchsraum
+# Tape entfernen, Wasserflaschen richtig herum drehen
+# 30 min Raumhabituation, währenddessen Vorbereitung Versuch:
+# falls Käfige nicht autoklaviert: mit 70%igem Ethanol desinfizieren
+# falls Käfige nicht pro Maus beschriftet, jetzt nachholen
+# kurz vor Ablauf der 30 min Vorbereitungen für 1. Maus starten
+
+====='''Durchführung Test pro Maus'''=====
+# Säuberung des Käfigs, des Gitterdeckels mit Papiertuch und 70%iges Ethanol
+# Befüllen der Testkäfige mit jeweiligem Material (ca. 1 cm, Boden bedeckt)
+# Säuberung der Apparatur für jeweilige Prozedur mit 70%igem Ethanol
+# Gitterdeckel und Filtertop drauf, für den anderen bereitlegen
+# Maus mit Röhre aus Käfig holen (Filtertop ab, Gitterdeckel aufschieben, anschließend zuschieben)
+# Maus in Käfig setzen, Gitterdeckel und Filtertop drauf
+# Stoppuhr für 3 min starten, währenddessen zurückziehen (Filtertop auf Heimatkäfig)
+# nach Ablauf der Zeit: Filtertop vom Heimatkäfig, Maus mit Röhre aus Testapparatur holen
+# Durchführung Prozedur
+# anschließend Maus mit Röhre in Heimatkäfig zurücksetzen (Gitterdeckel aufschieben, zuschieben), Filtertop auf Heimatkäfig
+
+Nach Abschluss der ersten Session für alle Mäuse folgt die 2. Session für alle Mäuse.
+
+
+
+===='''Analyse des Baseline/Habituation bzw. des und abschließenden Tests'''====
+Siehe 10-Tage-Variante
+[[Kategorie:Behavioral tests]]
